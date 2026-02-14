@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Oluwadarasimi 💙</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:#0b1e3f;
+    color:white;
+    overflow:hidden;
+}
+
+.page{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    opacity:0;
+    transition:opacity 1s ease;
+    pointer-events:none;
+}
+
+.page.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.content{
+    max-width:750px;
+}
+
+h1{
+    font-size:2.3rem;
+    margin-bottom:25px;
+    color:#8ecaff;
+}
+
+p{
+    font-size:1.2rem;
+    line-height:1.9;
+}
+
+button{
+    margin-top:30px;
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.nextBtn{
+    background:#8ecaff;
+    color:#0b1e3f;
+}
+
+.nextBtn:hover{
+    background:white;
+}
+
+.yesBtn{
+    background:#4CAF50;
+    color:white;
+    margin-right:15px;
+}
+
+.noBtn{
+    background:#e74c3c;
+    color:white;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+input{
+    padding:12px;
+    width:260px;
+    border:none;
+    border-radius:25px;
+    text-align:center;
+    outline:none;
+    margin-top:20px;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    font-size:18px;
+    color:#8ecaff;
+    animation:float 10s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{ transform:translateY(100vh); opacity:0; }
+    40%{ opacity:1; }
+    100%{ transform:translateY(-10vh); opacity:0; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<div class="page active">
+<div class="content">
+<h1>Happy Valentine’s 💙</h1>
+<p>This message is specially written for Oluwadarasimi.</p>
+<button class="nextBtn" onclick="nextPage()">Continue</button>
+</div>
+</div>
+
+<!-- Password -->
+<div class="page">
+<div class="content">
+<h1>Enter Your Name 💙</h1>
+<p>Please type your name correctly to unlock this message.</p>
+<input type="text" id="passwordInput" placeholder="Enter Name">
+<br>
+<button class="nextBtn" onclick="checkPassword()">Unlock</button>
+<p id="error" style="color:#ffb3b3; margin-top:10px;"></p>
+</div>
+</div>
+
+<!-- Message Pages -->
+
+<div class="page"><div class="content"><p>Happy Valentine’s Day, Oluwadarasimi. I sincerely hope your day has been beautiful and filled with happiness. No matter how today turns out, I pray it reminds you how special you truly are.</p><button class="nextBtn" onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="content"><p>Tonight, I decided to write my own Valentine message to you. This isn’t just a regular wis it’s something straight from my heart. Every word here carries feelings I’ve kept for a while.</p><button class="nextBtn" onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="content"><p>Your name, Oluwadarasimi “God is good to me.” Honestly, whenever I think about that meaning, I smile. Because meeting you alone feels like proof that God has been good to me.</p><button class="nextBtn" onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="content"><p>I won’t lie, today felt a little heavy for me. Not because I don’t respect your previous decision, but because I wished things had turned out differently. I wished I had someone special to celebrate with, and in my heart, that person was you.</p><button class="nextBtn" onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="content"><p>I’m sorry if this feels like I’m disturbing you again. That’s not my intention. I just needed to be honest about how I feel. Even after everything, I haven’t forgotten about you.</p><button class="nextBtn" onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="content"><p>I genuinely like you. I like your personality, your calm nature, and the way you carry yourself. I like the vibe we share whenever we talk, it feels natural and effortless.</p><button class="nextBtn" onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="content"><p>Whenever you message me, it genuinely brightens my mood. Even the simplest conversations mean more to me than you probably realize.</p><button class="nextBtn" onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="content"><p>I admire you, not just because you’re beautiful, but because of who you are. Your mindset, your energy, your presence. I don’t just like the idea of you; I truly appreciate you as a person.</p><button class="nextBtn" onclick="nextPage()">Next</button></div></div>
+
+<div class="page"><div class="content"><p>I understand that timing is important. Maybe before wasn’t the right time. I respect that completely. But my feelings have remained sincere, and I would rather be honest than keep quiet about them.</p><button class="nextBtn" onclick="nextPage()">Next</button></div></div>
+
+<!-- Final Page -->
+<div class="page">
+<div class="content">
+<p>So today, on Valentine’s Day, I want to gently ask you again, would you give me a chance? Would you be my girlfriend? There’s no pressure at all. Whatever your answer is, I promise to respect it. 💙</p>
+
+<button class="yesBtn" onclick="sendYes()">YES 💙</button>
+<button class="noBtn" onclick="sendNo()">NO</button>
+</div>
+</div>
+
+<script>
+
+let pages = document.querySelectorAll(".page");
+let current = 0;
+
+function nextPage(){
+    pages[current].classList.remove("active");
+    current++;
+    pages[current].classList.add("active");
+}
+
+function checkPassword(){
+    let input = document.getElementById("passwordInput").value;
+    let error = document.getElementById("error");
+
+    if(input === "Oluwadarasimi"){
+        nextPage();
+    }else{
+        error.innerText = "Access Denied 💙 (Check spelling & capital letter)";
+    }
+}
+
+/* WhatsApp Actions */
+function sendYes(){
+    let message = encodeURIComponent(
+"Good evening, how are you doing? 💙\n\nI’ve gone through everything you wrote and my answer is YES."
+    );
+    window.location.href = "https://wa.me/2348035543302?text=" + message;
+}
+
+function sendNo(){
+    let message = encodeURIComponent(
+"Good evening, how are you doing?\n\nI’m really sorry for writing it this way, but I’m not ready for this right now."
+    );
+    window.location.href = "https://wa.me/2348035543302?text=" + message;
+}
+
+/* Floating Hearts */
+function createHeart(){
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💙";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 15 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{ heart.remove(); },10000);
+}
+setInterval(createHeart,700);
+
+</script>
+
+</body>
+</html>
